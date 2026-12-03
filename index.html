@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peng Fei Zhang | Security Operations Portfolio</title>
+<meta name="description" content="Portfolio of Peng Fei Zhang: security operations, incident response and detection projects. M.S. Cybersecurity Analytics and Operations, Penn State.">
+<meta property="og:title" content="Peng Fei Zhang | Security Operations Portfolio">
+<meta property="og:description" content="Alert clustering, intrusion detection and LLM agent security projects, with code on GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fog: #EEF1F4;
+    --paper: #F7F9FA;
+    --ink: #15212C;
+    --muted: #586878;
+    --rule: #CBD3DC;
+    --teal: #0E6B70;
+    --amber: #C97F12;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--fog);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Header */
+  .site-head { border-bottom: 1px solid var(--rule); }
+  .site-head .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; flex-wrap: wrap; }
+  .site-head .home { font-weight: 700; color: var(--ink); text-decoration: none; }
+  .site-head nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; flex-wrap: wrap; }
+  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  .site-head nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 3.5rem; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: center; }
+  h1 { font-size: clamp(2.75rem, 7vw, 4.75rem); line-height: 0.98; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 1.25rem; }
+  .role { font-size: 1.25rem; line-height: 1.45; font-weight: 500; margin: 0 0 1rem; max-width: 34ch; }
+  .intro { color: var(--muted); max-width: 52ch; margin: 0 0 1.75rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .links a { display: inline-block; padding: 0.55rem 1rem; border: 1.5px solid var(--ink); border-radius: 3px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .links a:hover { background: var(--ink); color: var(--fog); }
+  .links a.primary { background: var(--ink); color: var(--fog); }
+  .links a.primary:hover { background: var(--teal); border-color: var(--teal); }
+
+  .viz { margin: 0; }
+  .viz-frame { position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; aspect-ratio: 5 / 4; overflow: hidden; }
+  .viz canvas { display: block; width: 100%; height: 100%; }
+  .viz-count { position: absolute; left: 1rem; bottom: 0.85rem; font-weight: 700; font-size: 1.05rem; pointer-events: none; }
+  .viz-count span { color: var(--muted); font-weight: 400; }
+  .viz-replay { position: absolute; right: 0.75rem; bottom: 0.7rem; font: 600 0.85rem "Public Sans", sans-serif; color: var(--teal); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 0.3rem 0.65rem; cursor: pointer; }
+  .viz-replay:hover { border-color: var(--teal); }
+  .viz figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; max-width: 60ch; }
+
+  /* Sections */
+  section { padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+  h2 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+  .section-note { color: var(--muted); margin: 0 0 2.25rem; max-width: var(--measure); }
+  h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 700; margin: 0 0 0.4rem; }
+  p { margin: 0 0 1rem; }
+
+  /* Featured projects */
+  .feature { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--rule); }
+  .feature:first-of-type { border-top: 0; padding-top: 0; }
+  .when, .viz-count { font-variant-numeric: tabular-nums; }
+  .when { color: var(--muted); font-size: 0.95rem; }
+  .when strong { display: block; color: var(--ink); font-weight: 600; }
+  .feature .body { max-width: var(--measure); }
+  .summary { font-size: 1.125rem; }
+  .results { margin: 1.25rem 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+  .results li { padding-left: 1rem; border-left: 3px solid var(--teal); }
+  .results b { font-weight: 700; }
+  .stack { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+  .repo { font-weight: 600; }
+
+  /* Compact project rows */
+  .more-head { font-size: 1.1rem; font-weight: 700; margin: 2.5rem 0 0.5rem; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 0.5rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+  .row h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .row p { margin: 0 0 0.35rem; max-width: var(--measure); }
+  .row .stack { margin: 0; }
+  .row .repo { white-space: nowrap; font-size: 0.95rem; }
+  .row .norepo { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+
+  /* Experience */
+  .jobs { margin: 0; padding: 0; list-style: none; }
+  .job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job .org { color: var(--muted); margin: 0 0 0.6rem; }
+  .job ul { margin: 0; padding-left: 1.1rem; max-width: var(--measure); }
+  .job li { margin-bottom: 0.35rem; }
+
+  /* Credentials */
+  .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .cred-grid h3 { font-size: 1.1rem; color: var(--muted); font-weight: 600; margin-bottom: 1rem; }
+  .creds { margin: 0; padding: 0; list-style: none; }
+  .creds li { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+  .creds li:first-child { border-top: 0; padding-top: 0; }
+  .creds .name { font-weight: 700; display: block; }
+  .creds .detail { color: var(--muted); font-size: 0.95rem; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; margin: 0; }
+  .skills div { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+  .skills dt { font-weight: 700; margin-bottom: 0.25rem; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  /* Contact */
+  .contact p { max-width: var(--measure); }
+  .site-foot { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 860px) {
+    .hero { padding-top: 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .feature, .job { grid-template-columns: 1fr; gap: 0.75rem; }
+    .row { grid-template-columns: 1fr; gap: 0.35rem; }
+    .cred-grid, .skills { grid-template-columns: 1fr; gap: 2rem; }
+    .when strong { display: inline; margin-right: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="#top">Peng Fei Zhang</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#credentials">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Peng Fei Zhang</h1>
+        <p class="role">Security operations, incident response and threat detection.</p>
+        <p class="intro">I'm finishing an M.S. in Cybersecurity Analytics and Operations at Penn State (December 2026) and hold CompTIA Security+. My projects focus on cutting alert noise for SOC analysts: clustering Suricata alerts into incidents, a Python intrusion detector, and research on catching prompt injection in LLM agents. I'm looking for SOC analyst, security engineer and information security analyst roles.</p>
+        <ul class="links">
+          <li><a class="primary" href="https://github.com/PengfeiZG">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zhangpsu">LinkedIn</a></li>
+          <li><a href="mailto:zpengfei3434@gmail.com">Email</a></li>
+          <li><a href="resume.pdf">Resume (PDF)</a></li>
+        </ul>
+      </div>
+      <figure class="viz">
+        <div class="viz-frame">
+          <canvas id="alerts" role="img" aria-label="Animation: scattered alert dots group into 20 incident clusters."></canvas>
+          <p class="viz-count" aria-hidden="true"><output id="count">100,000</output> <span id="count-label">alerts</span></p>
+          <button class="viz-replay" id="replay" type="button">Replay</button>
+        </div>
+        <figcaption>Each dot stands for about 50 Suricata alerts. My deduplication pipeline grouped 100,000 synthetic alerts from 20 attack campaigns into 20 incidents, with no missed campaigns and no false merges.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="section-note">Code for each project is on GitHub. Results come from each repository's own test data and write-ups.</p>
+
+      <article class="feature">
+        <p class="when"><strong>TemporalGuard</strong>Fall 2026</p>
+        <div class="body">
+          <h3>Detecting prompt injection split across an AI agent's tool outputs</h3>
+          <p class="summary">An attacker can split one instruction across several tool outputs so that each piece looks harmless on its own. TemporalGuard sits between the tools and the agent, keeps the session history, and asks an LLM judge whether recent outputs add up to an instruction. It starts with a small window and widens it only while the judge is unsure, which keeps API cost down.</p>
+          <ul class="results">
+            <li>With a minimum window of 3, a full-history fallback and a confirmation call, the final design found the first fragment of an engineered multi-part attack in every long session, where judging one output at a time found it in 0 to 25%.</li>
+            <li>A sentence-embedding gate kept recall within 0.05 of the ungated design at 56 to 60% lower cost. A keyword gate dropped recall to 0.30.</li>
+            <li>The full pipeline cost about 17% of running the strong judge alone, measured with OpenAI and Anthropic models. Fibonacci-spaced windows showed no consistent gain over power-of-two windows, and we reported that null result.</li>
+          </ul>
+          <p class="stack">Python, OpenAI, Anthropic and Gemini APIs, sentence-transformers, AgentDojo-derived test cases, pytest (312 tests). Course research for IST 597 with Wei Hua Ong.</p>
+          <a class="repo" href="https://github.com/PengfeiZG/TemporalGuard">View TemporalGuard on GitHub</a>
+        </div>
+      </article>
+
+      <article class="feature">
+        <p class="when"><strong>Alert deduplication</strong>Jan–Apr 2026</p>
+        <div class="body">
+          <h3>AI-driven alert deduplication and incident clustering</h3>
+          <p class="summary">A Python pipeline that reads Suricata <code>eve.json</code> output and turns raw alerts into prioritized incident cases. Alerts are pre-grouped by source IP and 30-minute window, embedded with a pre-trained MiniLM model, and clustered with DBSCAN, hierarchical clustering or OPTICS. No custom model training is needed.</p>
+          <ul class="results">
+            <li><b>4,010 : 1</b> alert-to-incident compression on a 100,000-alert synthetic dataset.</li>
+            <li><b>20 of 20</b> attack campaigns recovered, with no missed detections and no false merges.</li>
+            <li>Pre-grouping keeps clustering roughly linear in alert volume. A Streamlit dashboard shows risk scores, UMAP projections and stitched long-running incidents.</li>
+          </ul>
+          <p class="stack">Python, sentence-transformers, scikit-learn, pandas, Streamlit, Plotly, UMAP</p>
+          <a class="repo" href="https://github.com/PengfeiZG/Deduplication">View Deduplication on GitHub</a>
+        </div>
+      </article>
+
+      <h3 class="more-head">More projects</h3>
+      <ul class="rows">
+        <li class="row">
+          <p class="when">Aug–Sep 2025</p>
+          <div>
+            <h3>Network intrusion detection system</h3>
+            <p>Real-time packet capture and analysis with detection for port scans, SYN and ICMP floods, ARP spoofing and malicious payload patterns. A desktop GUI shows live traffic and alerts, and an OpenAI integration summarizes captures for faster triage.</p>
+            <p class="stack">Python, Scapy, Tkinter, OpenAI API</p>
+          </div>
+          <a class="repo" href="https://github.com/PengfeiZG/ids">View on GitHub</a>
+        </li>
+        <li class="row">
+          <p class="when">Fall 2025</p>
+          <div>
+            <h3>AI Security Assistant</h3>
+            <p>A web chat app that answers cybersecurity questions, from phishing prevention to network configuration. Users supply their own OpenAI key, and the backend adds a local document store and a moderation step.</p>
+            <p class="stack">FastAPI, React (Vite), OpenAI Responses API, Chroma</p>
+          </div>
+          <a class="repo" href="https://github.com/PengfeiZG/AISecurityAssistant">View on GitHub</a>
+        </li>
+        <li class="row">
+          <p class="when">Sep–Oct 2025</p>
+          <div>
+            <h3>Home lab: WireGuard VPN</h3>
+            <p>A containerized WireGuard server giving full-tunnel remote access to a home network, with persistent peer authentication and IP masquerading. Tuned to carry Zoom voice and video with low latency.</p>
+            <p class="stack">WireGuard, Docker, Linux networking</p>
+          </div>
+          <a class="repo" href="https://github.com/PengfeiZG/WireGuardServerConfiguration">View on GitHub</a>
+        </li>
+        <li class="row">
+          <p class="when">Sep–Dec 2025</p>
+          <div>
+            <h3>Host compromise investigation</h3>
+            <p>Investigated a simulated compromise end to end. Found command-and-control traffic in Wireshark, confirmed malicious processes and injected code with Volatility, and rebuilt the attack chain and persistence with Sleuth Kit and Autopsy.</p>
+            <p class="stack">Wireshark, Volatility, Sleuth Kit, Autopsy</p>
+          </div>
+          <span class="norepo">Coursework, no public repo</span>
+        </li>
+        <li class="row">
+          <p class="when">Oct–Dec 2024</p>
+          <div>
+            <h3>Incident response plan for a regional hospital (team lead)</h3>
+            <p>Led a team writing an incident response plan for Penn Highlands Healthcare based on NIST SP 800-61 Rev. 2, using MITRE ATT&amp;CK to map likely adversary techniques.</p>
+            <p class="stack">NIST SP 800-61 Rev. 2, MITRE ATT&amp;CK</p>
+          </div>
+          <span class="norepo">Written report</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="section-note">Most recent first.</p>
+      <ol class="jobs" reversed>
+        <li class="job">
+          <p class="when"><strong>Aug 2026–present</strong>University Park, PA</p>
+          <div>
+            <h3>Instructional Assistant, Malware Analysis</h3>
+            <p class="org">The Pennsylvania State University</p>
+            <ul>
+              <li>Coach students on malware analysis concepts and lab work in office hours and review sessions.</li>
+              <li>Help build and configure the course's virtual lab environments and troubleshoot them in class.</li>
+              <li>Grade assignments against rubrics and write detailed feedback.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when"><strong>Sep–Dec 2025</strong>University Park, PA</p>
+          <div>
+            <h3>Prompt Engineering Intern</h3>
+            <p class="org">The Pennsylvania State University</p>
+            <ul>
+              <li>Designed and refined prompts to speed up cybersecurity project development, documentation and code review.</li>
+              <li>Applied the work to three cybersecurity capstone projects, cutting completion time by 68.9%.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when"><strong>Jun–Aug 2023</strong>Guangdong, China</p>
+          <div>
+            <h3>Technical Support Specialist Intern</h3>
+            <p class="org">Debiao Pipe Industry</p>
+            <ul>
+              <li>Provided Tier 1 and Tier 2 support for desktops, laptops, printers, mobile and IoT devices.</li>
+              <li>Diagnosed OS, network, router and account access problems, and deployed and configured workstations.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="wrap">
+      <h2>Education and certifications</h2>
+      <p class="section-note">U.S. citizen.</p>
+      <div class="cred-grid">
+        <div>
+          <h3>Education</h3>
+          <ul class="creds">
+            <li>
+              <span class="name">M.S., Cybersecurity Analytics and Operations</span>
+              <span class="detail">The Pennsylvania State University. Expected December 2026. GPA 3.95.</span>
+            </li>
+            <li>
+              <span class="name">B.S., Cybersecurity Analytics and Operations</span>
+              <span class="detail">The Pennsylvania State University. December 2025. GPA 3.86.</span>
+            </li>
+            <li>
+              <span class="name">National Security Agency Undergraduate Certificate</span>
+              <span class="detail">The Pennsylvania State University</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul class="creds">
+            <li>
+              <span class="name">CompTIA Security+</span>
+              <span class="detail">May 2026. ID COMP001023059015.</span>
+            </li>
+            <li>
+              <span class="name">Microsoft Certified: Security, Compliance, and Identity Fundamentals</span>
+              <span class="detail">July 2025. ID 68D27F0557A2F473.</span>
+            </li>
+          </ul>
+          <h3 style="margin-top:2rem">Competitions</h3>
+          <ul class="creds">
+            <li><span class="name">DeadfaceCTF, team lead</span><span class="detail">October 2025</span></li>
+            <li><span class="name">picoCTF, team lead</span><span class="detail">March 2024</span></li>
+            <li><span class="name">Competitive Cyber Security Organization, member</span><span class="detail">Penn State, September 2023–present</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="section-note">Tools and frameworks used in the projects above.</p>
+      <dl class="skills">
+        <div><dt>Detection and monitoring</dt><dd>Splunk, SIEM workflows, Suricata, Wireshark, Nmap, log analysis</dd></div>
+        <div><dt>Forensics and malware analysis</dt><dd>Volatility, Sleuth Kit, Autopsy, Ghidra, IDA Pro, Metasploit</dd></div>
+        <div><dt>Frameworks</dt><dd>NIST SP 800-61 Rev. 2, MITRE ATT&amp;CK</dd></div>
+        <div><dt>Networking and infrastructure</dt><dd>TCP/IP, firewalls, IDS/IPS, VPN (WireGuard), Docker, VMware, Linux</dd></div>
+        <div><dt>Programming</dt><dd>Python, Java, JavaScript, R</dd></div>
+        <div><dt>Machine learning and LLMs</dt><dd>Embeddings, clustering (DBSCAN, OPTICS), LLM APIs, prompt engineering</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>The fastest way to reach me is email at <a href="mailto:zpengfei3434@gmail.com">zpengfei3434@gmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/zhangpsu">LinkedIn</a>, and my code is on <a href="https://github.com/PengfeiZG">GitHub</a>. Based in State College, PA.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">Peng Fei Zhang, 2026</div>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('alerts');
+  var ctx = canvas.getContext('2d');
+  var countEl = document.getElementById('count');
+  var labelEl = document.getElementById('count-label');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = 2000, CLUSTERS = 20, DURATION = 3200;
+
+  // Seeded RNG so the layout is the same on every load.
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // 20 cluster centres on a jittered 5x4 grid (unit coordinates), with varied sizes.
+  var centres = [];
+  for (var i = 0; i < CLUSTERS; i++) {
+    var c = i % 5, r = Math.floor(i / 5);
+    centres.push({ x: 0.12 + c * 0.19 + (rnd() - 0.5) * 0.06, y: 0.14 + r * 0.2 + (rnd() - 0.5) * 0.05, w: 0.4 + rnd() * 1.6 });
+  }
+  var totalW = centres.reduce(function (s, c) { return s + c.w; }, 0);
+
+  var dots = [];
+  for (var k = 0; k < N; k++) {
+    // Pick a cluster weighted by size so incidents differ in alert count.
+    var t = rnd() * totalW, ci = 0;
+    while (t > centres[ci].w && ci < CLUSTERS - 1) { t -= centres[ci].w; ci++; }
+    var ang = rnd() * Math.PI * 2, rad = Math.sqrt(rnd()) * (0.018 + 0.012 * centres[ci].w);
+    dots.push({
+      sx: rnd(), sy: rnd(),
+      ex: centres[ci].x + Math.cos(ang) * rad, ey: centres[ci].y + Math.sin(ang) * rad,
+      delay: rnd() * 0.35
+    });
+  }
+
+  var W = 0, H = 0;
+  function resize() {
+    var rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    W = rect.width; H = rect.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  var AMBER = [201, 127, 18], TEAL = [14, 107, 112];
+
+  function draw(p) {
+    ctx.clearRect(0, 0, W, H);
+    var padX = W * 0.04, padY = H * 0.04, iw = W - padX * 2, ih = H * 0.84 - padY;
+    for (var i = 0; i < N; i++) {
+      var d = dots[i];
+      var q = ease(Math.min(1, Math.max(0, (p - d.delay) / (1 - d.delay))));
+      var x = padX + mix(d.sx, d.ex, q) * iw, y = padY + mix(d.sy, d.ey, q) * ih;
+      ctx.fillStyle = 'rgb(' + Math.round(mix(AMBER[0], TEAL[0], q)) + ',' + Math.round(mix(AMBER[1], TEAL[1], q)) + ',' + Math.round(mix(AMBER[2], TEAL[2], q)) + ')';
+      ctx.globalAlpha = mix(0.55, 0.8, q);
+      ctx.fillRect(x - 1.1, y - 1.1, 2.2, 2.2);
+    }
+    ctx.globalAlpha = 1;
+    // Count falls from 100,000 alerts to 20 incidents along a log scale.
+    var e = ease(Math.min(1, Math.max(0, (p - 0.175) / 0.825))), n = Math.round(Math.exp(mix(Math.log(100000), Math.log(20), e)));
+    countEl.textContent = n.toLocaleString('en-US');
+    labelEl.textContent = p >= 1 ? 'incidents' : 'alerts';
+  }
+
+  var start = null, raf = null, progress = 0;
+  function frame(ts) {
+    if (start === null) start = ts;
+    progress = Math.min(1, (ts - start) / DURATION);
+    draw(progress);
+    if (progress < 1) raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    if (raf) cancelAnimationFrame(raf);
+    if (reduce) { progress = 1; draw(1); return; }
+    start = null; raf = requestAnimationFrame(frame);
+  }
+
+  resize();
+  draw(0);
+  new ResizeObserver(function () { resize(); draw(progress); }).observe(canvas);
+  document.getElementById('replay').addEventListener('click', play);
+
+  // Start when the figure is on screen, once.
+  var io = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { io.disconnect(); setTimeout(play, 400); }
+  }, { threshold: 0.4 });
+  io.observe(canvas);
+})();
+</script>
+</body>
+</html>
